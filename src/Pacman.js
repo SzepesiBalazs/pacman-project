@@ -1,39 +1,41 @@
 export default class Pacman {
-  constructor(x, y) {
-    this.x = x;
-    this.y = y;
+  constructor(startColumn, startRow) {
+    this.column = startColumn;
+    this.row = startRow;
+
     this.direction = "RIGHT";
   }
 
   changeDirection(newDirection) {
-    const allowed = ["UP", "DOWN", "LEFT", "RIGHT"];
-    if (allowed.includes(newDirection)) {
+    const allowedDirections = ["UP", "DOWN", "LEFT", "RIGHT"];
+
+    if (allowedDirections.includes(newDirection)) {
       this.direction = newDirection;
     }
   }
 
   move(grid) {
-    let newX = this.x;
-    let newY = this.y;
+    let nextColumn = this.column;
+    let nextRow = this.row;
 
     switch (this.direction) {
       case "UP":
-        newY--;
+        nextRow--;
         break;
       case "DOWN":
-        newY++;
+        nextRow++;
         break;
       case "LEFT":
-        newX--;
+        nextColumn--;
         break;
       case "RIGHT":
-        newX++;
+        nextColumn++;
         break;
     }
 
-    if (grid.isWalkable(newX, newY)) {
-      this.x = newX;
-      this.y = newY;
+    if (grid.isWalkable(nextColumn, nextRow)) {
+      this.column = nextColumn;
+      this.row = nextRow;
     }
   }
 }

@@ -22,5 +22,10 @@ export default class Grid {
 
   isWalkable(x, y) {
     return this.isInside(x, y) && this.map[y][x] !== "#";
-  }
+  } //isNotInsideGrid and isNotObsticale functions.
 }
+
+//put objects inside the grid randomly what pacman has to eat in order to complete the level
+//when you eat the last point/object, then go to the next level (display text, console "next level". Wait 3 secs, and start a new grid. (lvl2))
+//create a point (in each level, has to be added up through the gameplay) and level tracker inside game.js (always display the actual and all time points right above of the grid.)
+//after this done, put obsticles all over the map (like rocks where pacman cant go there, if he does he stops.)
