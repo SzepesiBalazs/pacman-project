@@ -116,7 +116,7 @@ describe("Pacman Tests", () => {
     const startColumn = game.pacman.column;
     const startRow = game.pacman.row;
     const expectedColumn = startColumn - 3;
-    
+
     game.pacman.changeDirection("LEFT");
     game.start();
 
@@ -124,5 +124,17 @@ describe("Pacman Tests", () => {
 
     expect(game.pacman.column).toBe(expectedColumn);
     expect(game.pacman.row).toBe(startRow);
+  });
+
+  test("spawns at least one power-up", () => {
+    const game = new Game(10, 10);
+
+    expect(game.powerUps.length).toBeGreaterThan(0);
+  });
+
+  test("game does NOT end immediately", () => {
+    const game = new Game(10, 10);
+
+    expect(game.gameOver).toBe(false);
   });
 });
